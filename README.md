@@ -2,7 +2,7 @@
 
 **English** · [Gold and Silver Calculator](README.en.md)
 
-**Español** · [Descargar la calculadora de oro y plata](https://github.com/media-vm/gold-silber-rechner/releases/tag/v2.4) · [Código e instrucciones](README.es.md)
+**Español** · [Descargar la calculadora de oro y plata](https://github.com/media-vm/gold-silber-rechner/releases/tag/v2.5) · [Código e instrucciones](README.es.md)
 
 Der **Gold- und Silberrechner** ist eine kostenlose Anwendung zur Berechnung des Materialwerts von Gold und Silber anhand aktueller Edelmetallkurse.
 
@@ -10,30 +10,30 @@ Die Anwendung eignet sich zum Beispiel zur Bewertung von Münzen, Barren, Schmuc
 
 ## Version
 
-Aktuelle Quellcode-Version: **2.4**
+Aktuelle Quellcode-Version: **2.5**
 
 Version 2.1 wird übersprungen. Version 2.0 bleibt als frühere Quellcode-Version erhalten.
 
 ## Download
 
-Die gemeinsamen Downloads für Deutsch, Spanisch und Englisch stehen im [GitHub-Release v2.4](https://github.com/media-vm/gold-silber-rechner/releases/tag/v2.4). Die App wählt die Sprache anhand der Systemeinstellung. Mit `--lang de`, `--lang es` oder `--lang en` kannst du sie direkt wählen.
+Die gemeinsamen Downloads für Deutsch, Spanisch und Englisch stehen im [GitHub-Release v2.5](https://github.com/media-vm/gold-silber-rechner/releases/tag/v2.5). Die App wählt die Sprache anhand der Systemeinstellung. Mit `--lang de`, `--lang es` oder `--lang en` kannst du sie direkt wählen.
 
 ### Windows
 
-- [Windows 10/11, 64 Bit](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/Gold-Silver-Calculator-2.4-Windows-x64.exe)
-- [Windows 7, 32 Bit](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/Gold-Silver-Calculator-2.4-Windows7-x86.exe)
+- [Windows 10/11, 64 Bit](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/Gold-Silver-Calculator-2.5-Windows-x64.exe)
+- [Windows 7, 32 Bit](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/Gold-Silver-Calculator-2.5-Windows7-x86.exe)
 
 Beide portablen Dateien wurden mit dem selbstsignierten Zertifikat von Volker Andreas Müller signiert und tragen einen DigiCert-Zeitstempel. Der Fingerabdruck des Zertifikats lautet `5F2BD8D34D846C0197AC5A58343B6FDD407DE639`. Start und Berechnung wurden auf dem Windows-CI-Runner geprüft. Ein Starttest auf einem echten Windows-7-System steht aus.
 
 ### Debian / Ubuntu
 
-[DEB-Paket 2.4-1 herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/gold-silber-rechner_2.4-1_all.deb)
+[DEB-Paket 2.5-1 herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/gold-silber-rechner_2.5-1_all.deb)
 
 ```bash
-sudo apt install ./gold-silber-rechner_2.4-1_all.deb
+sudo apt install ./gold-silber-rechner_2.5-1_all.deb
 ```
 
-[SHA-256-Prüfsummen der drei Pakete](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/SHA256SUMS.txt)
+[SHA-256-Prüfsummen der sechs Pakete](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/SHA256SUMS.txt)
 
 ### Snap – Version 2.3 (amd64 und ARM64)
 
@@ -43,17 +43,15 @@ Im [Snap Store](https://snapcraft.io/gold-silber-rechner) im Kanal `latest/stabl
 sudo snap refresh gold-silber-rechner
 ```
 
-[amd64-Snap für lokale Installation herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.2/gold-silber-rechner_2.2_amd64.snap)
+[amd64-Snap für lokale Installation herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/gold-silber-rechner_2.5_amd64.snap)
 
-[ARM64-Snap für lokale Installation herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.2/gold-silber-rechner_2.2_arm64.snap)
+[ARM64-Snap für lokale Installation herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/gold-silber-rechner_2.5_arm64.snap)
 
-Der Snap im Store enthält Deutsch und Spanisch auf dem Stand 2.3. Die oben verlinkten Snap-Dateien gehören zum Archiv-Release 2.2.
+Die beiden Snap-Dateien im GitHub-Release enthalten Version 2.5 für Deutsch, Spanisch und Englisch.
 
-### Android – weiterhin Version 2.0
+### Android
 
-Die Android-APK bleibt bei Version 2.0. Der Android-Quellcode und ein Android-Build sind in diesem Repository nicht enthalten.
-
-[Bisherige Android-APK aus Release v2.0](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.0/gold-silver-calculator-v2.apk)
+[Signierte APK 2.5 herunterladen](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/gold-silber-rechner-2.5.apk)
 
 ### Weitere Paketvarianten und Archiv
 
@@ -68,7 +66,7 @@ https://linuga.org/gsr/
 ## Funktionen
 
 - Berechnung des Materialwerts von Gold und Silber
-- Eingabe des Gewichts
+- Eingabe des Gewichts in Gramm (g) oder Feinunzen (oz). Eine Feinunze entspricht 31,1034768 g.
 - Auswahl bzw. Eingabe der Feinheit
 - Berechnung des enthaltenen Feingewichts
 - Verwendung aktueller Gold- und Silberkurse
@@ -141,6 +139,6 @@ DEB reproduzierbar aus dem aktuellen Quellstand bauen:
 python3 packaging/build-deb.py
 ```
 
-Der Build auf `main` erzeugt das DEB-Paket 2.4-1 unter `dist/`.
+Der Build auf `main` erzeugt das DEB-Paket 2.5-1 unter `dist/`.
 
 Windows-Pakete werden über den GitHub-Actions-Workflow `Windows Build` aus derselben Python-Datei erstellt. Für einen Release werden die Windows-Builds vor der Veröffentlichung wie in [AGENTS.md](AGENTS.md) beschrieben signiert und geprüft. Der Windows-7-Laufzeithook stellt den Import `zoneinfo` über den Backport bereit, ohne den Anwendungscode zu verändern.

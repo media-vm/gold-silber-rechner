@@ -13,11 +13,12 @@ calculator shows the estimated metal value, pure metal weight and troy ounces.
 
 ## Download
 
-[Download version 2.4](https://github.com/media-vm/gold-silber-rechner/releases/tag/v2.4)
+[Download version 2.5](https://github.com/media-vm/gold-silber-rechner/releases/tag/v2.5)
 
-- [Windows 10 and 11 (64-bit portable EXE)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/Gold-Silver-Calculator-2.4-Windows-x64.exe)
-- [Windows 7 (32-bit compatibility EXE)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/Gold-Silver-Calculator-2.4-Windows7-x86.exe)
-- [Debian and Ubuntu (DEB)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.4/gold-silber-rechner_2.4-1_all.deb)
+- [Windows 10 and 11 (64-bit portable EXE)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/Gold-Silver-Calculator-2.5-Windows-x64.exe)
+- [Windows 7 (32-bit compatibility EXE)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/Gold-Silver-Calculator-2.5-Windows7-x86.exe)
+- [Debian and Ubuntu (DEB)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/gold-silber-rechner_2.5-1_all.deb)
+- [Android (APK 2.5)](https://github.com/media-vm/gold-silber-rechner/releases/download/v2.5/gold-silber-rechner-2.5.apk)
 - [Snap Store (Linux, AMD64 and ARM64)](https://snapcraft.io/gold-silber-rechner)
 
 English, German and Spanish use the same downloads. The application uses your
