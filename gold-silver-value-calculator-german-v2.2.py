@@ -17,11 +17,15 @@ import requests
 
 __author__ = "Volker Andreas Müller"
 __credits__ = "Developed with assistance from ChatGPT by OpenAI"
-__version__ = "2.4"
+__version__ = "2.5"
 
 GRAMM_PRO_UNZE = Decimal("31.1034768")
 GRAMM_PRO_PFUND = Decimal("453.59237")
 SILBER_KILOGRAMM = "Kilogramo (kg)"
+GEWICHTSEINHEITEN_DE = {
+    "Gramm (g)": Decimal("1"),
+    "Feinunze (oz)": GRAMM_PRO_UNZE,
+}
 GEWICHTSEINHEITEN = {
     "Gramo (g)": Decimal("1"),
     SILBER_KILOGRAMM: Decimal("1000"),
@@ -174,7 +178,7 @@ SPANISCH = {
     "Kein aktueller Wechselkurs. Preis in {code} manuell eingeben.": "Tipo de cambio no disponible. Introduce el precio en {code}.",
     "Manuell eingegebener Preis ({code})": "Precio introducido manualmente ({code})",
     "Kein Metallkurs verfügbar. Preis in {code} manuell eingeben.": "Cotización del metal no disponible. Introduce el precio en {code}.",
-    "Gewicht des Gegenstands in g:": "Peso del objeto:",
+    "Gewicht des Gegenstands:": "Peso del objeto:",
     "Feinheit:": "Pureza (‰):",
     "Berechnen": "Calcular",
     "Zurücksetzen": "Restablecer",
@@ -221,7 +225,7 @@ ENGLISCH = {
     "Kein aktueller Wechselkurs. Preis in {code} manuell eingeben.": "Exchange rate unavailable. Enter the price in {code} manually.",
     "Manuell eingegebener Preis ({code})": "Manually entered price ({code})",
     "Kein Metallkurs verfügbar. Preis in {code} manuell eingeben.": "Metal price unavailable. Enter the price in {code} manually.",
-    "Gewicht des Gegenstands in g:": "Item weight:",
+    "Gewicht des Gegenstands:": "Item weight:",
     "Feinheit:": "Purity (‰):",
     "Berechnen": "Calculate",
     "Zurücksetzen": "Reset",
@@ -359,6 +363,8 @@ def waehrungen():
 
 
 def gewichtseinheiten():
+    if sprache == "de":
+        return GEWICHTSEINHEITEN_DE
     return GEWICHTSEINHEITEN_EN if sprache == "en" else GEWICHTSEINHEITEN
 
 
@@ -688,8 +694,7 @@ def berechnen():
         gewicht = eingabe_lesen(gewicht_eingabe.get(), _("Gewicht"))
         with localcontext() as kontext:
             kontext.prec = 40
-            if sprache != "de":
-                gewicht *= gewichtseinheiten()[gewichtseinheit_auswahl.get()]
+            gewicht *= gewichtseinheiten()[gewichtseinheit_auswahl.get()]
             anteil = feinheitsanteil(feinheit_variable.get(), ausgewaehltes_metall())
             feingewicht = gewicht * anteil
             feinunzen = feingewicht / GRAMM_PRO_UNZE
@@ -715,8 +720,7 @@ def berechnen():
 def eingaben_loeschen():
     manuelle_preise.clear()
     gewicht_eingabe.delete(0, tk.END)
-    if sprache != "de":
-        gewichtseinheit_auswahl.current(0)
+    gewichtseinheit_auswahl.current(0)
     metall_auswahl.current(0)
     feinheiten_aktualisieren()
     ergebnis_variable.set("")
@@ -919,7 +923,7 @@ def main():
         sticky="ew", padx=5, pady=(0, 5),
     )
 
-    ttk.Label(formular, text=_("Gewicht des Gegenstands in g:")).grid(
+    ttk.Label(formular, text=_("Gewicht des Gegenstands:")).grid(
         row=4, column=0, sticky="w", padx=5, pady=9
     )
     gewicht_variable = tk.StringVar()
@@ -928,19 +932,18 @@ def main():
         row=4, column=1, sticky="ew", padx=5, pady=9
     )
     gewicht_eingabe = ttk.Entry(
-        gewichtsfeld, textvariable=gewicht_variable, width=28 if sprache == "de" else 10
+        gewichtsfeld, textvariable=gewicht_variable, width=10
     )
     gewicht_eingabe.pack(side="left", fill="x", expand=True)
-    if sprache != "de":
-        gewichtseinheit_auswahl = ttk.Combobox(
-            gewichtsfeld,
-            values=list(gewichtseinheiten()),
-            state="readonly",
-            width=24,
-        )
-        gewichtseinheit_auswahl.current(0)
-        gewichtseinheit_auswahl.pack(side="right", padx=(6, 0))
-        gewichtseinheit_auswahl.bind("<<ComboboxSelected>>", ergebnis_verwerfen)
+    gewichtseinheit_auswahl = ttk.Combobox(
+        gewichtsfeld,
+        values=list(gewichtseinheiten()),
+        state="readonly",
+        width=24,
+    )
+    gewichtseinheit_auswahl.current(0)
+    gewichtseinheit_auswahl.pack(side="right", padx=(6, 0))
+    gewichtseinheit_auswahl.bind("<<ComboboxSelected>>", ergebnis_verwerfen)
 
     ttk.Label(formular, text=_("Feinheit:")).grid(
         row=5, column=0, sticky="w", padx=5, pady=9
